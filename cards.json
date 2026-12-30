@@ -1,13 +1,22 @@
 {
-  "schema_version": "1.1",
-  "as_of": "2026-12-24",
+  "schema_version": "1.2",
+  "as_of": "2026-12-30",
   "generated_at": "2026-12-30",
-  "title": "해외여행 카드 수수료 비교 2026 — 트래블로그 · 트래블월렛 · 토스뱅크 외화통장 · 신한 SOL트래블",
-  "description": "해외여행 카드 4종(하나 트래블로그 체크, 트래블월렛, 토스뱅크 외화통장+체크, 신한 SOL트래블 체크)의 환전(충전)·해외 결제·해외 ATM 인출·잔액 재환전 수수료를 2026년 12월 기준 약관으로 정리한 데이터셋.",
+  "title": "해외여행 카드 수수료 비교 2026 — 트래블로그 · 트래블월렛 · 토스뱅크 외화통장 · 신한 SOL트래블 · KB 트래블러스 · 카카오뱅크 트래블",
+  "description": "해외여행 카드 6종(하나 트래블로그 체크, 트래블월렛, 토스뱅크 외화통장+체크, 신한 SOL트래블 체크, KB국민 트래블러스 체크, 카카오뱅크 트래블 체크)의 환전(충전)·해외 결제·해외 ATM 인출·잔액 재환전 수수료를 2026년 12월 기준 약관으로 정리한 데이터셋.",
   "language": "ko",
   "source_url": "https://munzizilog.github.io/travel-card-guide/",
   "calculator": {
-    "supported_currencies": ["USD", "JPY", "EUR", "GBP", "VND", "THB", "TWD", "OTHER"],
+    "supported_currencies": [
+      "USD",
+      "JPY",
+      "EUR",
+      "GBP",
+      "VND",
+      "THB",
+      "TWD",
+      "OTHER"
+    ],
     "currency_labels": {
       "USD": "미국 달러 (USD)",
       "JPY": "일본 엔 (JPY)",
@@ -36,7 +45,14 @@
     "travelwallet_other_currency_estimate": "트래블월렛 비주요 통화 0.5~2.5% 구간은 중간값 1.5%로 점추정하고, 최소~최대 범위를 함께 표시.",
     "toss_atm_rule": "토스뱅크 해외 ATM은 월 5회 또는 $700 중 먼저 도달하면(first_hit) 그 달 인출분 전체에 1% + 건당 $3을 부과하는 것으로 가정.",
     "travelog_special_refund_spread": "트래블로그는 일부 통화(대만달러 TWD·마카오파타카 MOP·몽골투그릭 MNT 등)에 한해 1% 대신 매매기준율 + 0.99% 스프레드를 적용.",
-    "rounding": "원화 금액은 각 항목을 원 단위 반올림(0.5는 올림)한 뒤 합산."
+    "rounding": "원화 금액은 각 항목을 원 단위 반올림(0.5는 올림)한 뒤 합산.",
+    "kb_refund_assumption": "KB 트래블러스 체크의 재환전(환급) 환율 우대 100%(수수료 0%)는 카드 이벤트 페이지 기준 2026-12-31까지로 가정. 이후 조건은 미공지(KB국민카드 '환율우대 100% 통화 안내' 페이지에는 2027-12-31까지로 기재되어 출처 간 차이).",
+    "kb_atm_rule": "KB 트래블러스 체크 해외 ATM은 월 10회까지 수수료 면제, 11회째부터 초과 건마다 국제브랜드 수수료 1.0% + 해외서비스 수수료 $3 부과(입력한 월 인출 횟수 기준).",
+    "kb_other_currency": "KB 트래블러스 56개 통화 목록 외 통화는 국제브랜드 환율로 USD 환산 출금 — 달러 충전 기준 0%로 계산.",
+    "kakaobank_refund_assumption": "카카오뱅크 외화통장 외화 팔기(원화 환전)는 환율 우대 70% → 스프레드의 30% 부담. 은행권 평균 스프레드 1% 가정 시 약 0.3%로 점추정(통화·시점별 실제 스프레드에 따라 달라짐).",
+    "kakaobank_atm_rule": "카카오뱅크 트래블 체크 해외 ATM은 월 5회까지 수수료 면제, 6회차부터 초과 건마다 건당 $3 부과(조회 수수료 $0.5 별도, 계산에는 미포함).",
+    "kakaobank_promo_assumption": "카카오뱅크 트래블 체크의 해외 수수료 면제는 프로모션 시즌 1(2026-12-07~2027-12-31) 기준. 기간이 끝나면 기본 수수료(국제브랜드 1.1% + 해외이용 0.25% 등)가 다시 부과될 수 있음.",
+    "kakaobank_other_currency": "카카오뱅크 외화통장 18개 통화 외 통화는 USD로 환산 출금 — 달러 충전 기준 0%로 계산."
   },
   "cards": [
     {
@@ -46,10 +62,19 @@
       "issuer": "하나카드",
       "structure": "prepaid_hanamoney_check",
       "structure_label": "하나머니 선불 충전형 체크카드",
-      "brand": ["Mastercard", "UnionPay", "VISA"],
+      "brand": [
+        "Mastercard",
+        "UnionPay",
+        "VISA"
+      ],
       "supported_currencies": 58,
       "fx_fee_buy": {
-        "always_free": ["USD", "JPY", "EUR", "GBP"],
+        "always_free": [
+          "USD",
+          "JPY",
+          "EUR",
+          "GBP"
+        ],
         "event_free_count": 54,
         "event_free_pct": 0.0,
         "event_expiry_check": "2026-12-31",
@@ -66,7 +91,11 @@
       },
       "fx_fee_sell": {
         "refund_fee_pct": 1.0,
-        "special_spread_currencies": ["TWD", "MOP", "MNT"],
+        "special_spread_currencies": [
+          "TWD",
+          "MOP",
+          "MNT"
+        ],
         "special_spread_pct": 0.99,
         "rate_type": "전신환매입률",
         "note": "잔액 환급 시 환급수수료 1% 차감. 대만달러·마카오파타카·몽골투그릭 등 일부 통화는 1% 대신 매매기준율 + 0.99% 스프레드."
@@ -97,11 +126,20 @@
       "issuer": "트래블월렛(인블록)",
       "structure": "prepaid_wallet",
       "structure_label": "선불 외화 지갑(VISA)",
-      "brand": ["VISA"],
+      "brand": [
+        "VISA"
+      ],
       "supported_currencies": 46,
       "fx_fee_buy": {
-        "always_free": ["USD", "JPY", "EUR"],
-        "other_fee_range_pct": [0.5, 2.5],
+        "always_free": [
+          "USD",
+          "JPY",
+          "EUR"
+        ],
+        "other_fee_range_pct": [
+          0.5,
+          2.5
+        ],
         "other_fee_estimate_pct": 1.5,
         "note": "USD·JPY·EUR 3종은 충전 수수료 0%. 그 외 통화는 충전 시 0.5~2.5% (통화별 상이)."
       },
@@ -139,9 +177,29 @@
       "issuer": "토스뱅크",
       "structure": "fx_account_check",
       "structure_label": "외화통장 + 체크카드",
-      "brand": ["Mastercard"],
+      "brand": [
+        "Mastercard"
+      ],
       "supported_currencies": 17,
-      "currencies": ["USD", "EUR", "JPY", "GBP", "CAD", "AUD", "NZD", "SGD", "HKD", "CNY", "CHF", "MYR", "PHP", "IDR", "THB", "VND", "TWD"],
+      "currencies": [
+        "USD",
+        "EUR",
+        "JPY",
+        "GBP",
+        "CAD",
+        "AUD",
+        "NZD",
+        "SGD",
+        "HKD",
+        "CNY",
+        "CHF",
+        "MYR",
+        "PHP",
+        "IDR",
+        "THB",
+        "VND",
+        "TWD"
+      ],
       "fx_fee_buy": {
         "always_free_count": 17,
         "fee_pct": 0.0,
@@ -182,7 +240,9 @@
       "issuer": "신한카드",
       "structure": "fx_account_check",
       "structure_label": "외화통장(충전) + 체크카드",
-      "brand": ["Mastercard"],
+      "brand": [
+        "Mastercard"
+      ],
       "supported_currencies": 42,
       "fx_fee_buy": {
         "fee_pct": 0.0,
@@ -219,6 +279,201 @@
         "DCC 차단 미지원 — 현지 통화 결제 선택 필요"
       ],
       "affiliate_link": null
+    },
+    {
+      "id": "kb_travelers_check",
+      "name": "KB국민 트래블러스 체크",
+      "short_name": "KB 트래블러스 체크",
+      "issuer": "KB국민카드",
+      "structure": "prepaid_fxmoney_check",
+      "structure_label": "KB Pay 외화머니 충전형 체크카드",
+      "brand": [
+        "Mastercard"
+      ],
+      "brand_note": "국내전용 또는 국내외겸용(Mastercard). 연회비 없음.",
+      "annual_fee_krw": 0,
+      "launch_date": "2024-04-22",
+      "supported_currencies": 56,
+      "currencies": [
+        "USD",
+        "JPY",
+        "EUR",
+        "GBP",
+        "SGD",
+        "AUD",
+        "VND",
+        "THB",
+        "CHF",
+        "IDR",
+        "TWD",
+        "MYR",
+        "CNY",
+        "HKD",
+        "CAD",
+        "NZD",
+        "PHP",
+        "AED",
+        "DKK",
+        "EGP",
+        "HUF",
+        "INR",
+        "KHR",
+        "BRL",
+        "MNT",
+        "MXN",
+        "NOK",
+        "PLN",
+        "QAR",
+        "SAR",
+        "SEK",
+        "TRY",
+        "ZAR",
+        "BND",
+        "KZT",
+        "ARS",
+        "CLP",
+        "CZK",
+        "LKR",
+        "NPR",
+        "RON",
+        "BDT",
+        "FJD",
+        "KES",
+        "MOP",
+        "RUB",
+        "PKR",
+        "ILS",
+        "ETB",
+        "COP",
+        "MMK",
+        "BHD",
+        "JOD",
+        "LYD",
+        "OMR",
+        "KWD"
+      ],
+      "currencies_note": "KB Pay 외화머니 기준 56개 통화. KB국민은행 외화통장 연결 시 11개 통화(USD·JPY·EUR·CNY·HKD·AUD·SGD·GBP·CAD·CHF·NZD). 원문 통화표의 브라질 리알 코드 오기(KWD)는 BRL로 정리.",
+      "fx_fee_buy": {
+        "fee_pct": 0.0,
+        "currency_count": 56,
+        "event_note": "상시 행사",
+        "note": "KB Pay 외화머니 충전 시 56개 통화 환율 100% 우대(수수료 0%, 상시 행사). 통화별 충전 한도 최대 200만원."
+      },
+      "payment_fee_pct": 0.0,
+      "payment_fee_note": "해외 가맹점 이용 수수료 면제 — 국제브랜드 1.0% + 해외서비스 0.25% 면제(전월 실적 조건 없음, 한도 없음)",
+      "atm_fee": {
+        "free_tx_monthly": 10,
+        "over_fee_pct": 1.0,
+        "over_fee_fixed_usd": 3.0,
+        "rule": "excess_tx_only",
+        "per_tx_limit_krw": 1000000,
+        "daily_limit_krw": 6000000,
+        "monthly_limit_krw": 20000000,
+        "note": "해외 ATM 인출 수수료(국제브랜드 1.0% + 해외서비스 건당 $3)가 월 10회까지 면제. 11회째부터 초과 건마다 1.0% + $3 부과. 인출 한도는 1회 100만원·1일 600만원·월 2,000만원 상당."
+      },
+      "fx_fee_sell": {
+        "refund_fee_pct": 0.0,
+        "preferential_pct": 100,
+        "expiry_date": "2026-12-31",
+        "conflicting_source": "KB국민카드 '환율우대 100% 통화 안내'(HBEM0011)에는 재환전 100% 우대가 2027-12-31까지로 기재",
+        "note": "KB Pay 외화머니 환급(재환전) 시 환율 우대 100%(수수료 0%). 카드 이벤트 페이지 기준 2026-12-31까지이며 이후 조건은 미공지. 일부 안내 페이지에는 2027-12-31까지로 표기되어 앱에서 확인 필요."
+      },
+      "dcc_protection": "auto_block",
+      "dcc_note": "해외원화결제(DCC) 이용 불가 — 항상 현지 통화로 결제",
+      "perks": {
+        "overseas_cashback_pct": 10,
+        "overseas_cashback_monthly_cap_krw": 10000,
+        "overseas_cashback_prev_month_krw": 200000,
+        "rail_discount_krw": 5000,
+        "rail_discount_min_spend_krw": 20000,
+        "note": "해외 온·오프라인 가맹점 10% 환급할인(전월 이용실적 20만원 이상, 월 1만원 한도). 철도 5,000원 할인(전월 20만원, 건당 2만원 이상, 월 1회)."
+      },
+      "highlights": [
+        "KB Pay 외화머니 56개 통화 100% 환율 우대(상시 행사, 수수료 0%)",
+        "해외 가맹점 수수료 면제: 국제브랜드 1.0% + 해외서비스 0.25%(실적 조건 없음)",
+        "해외 ATM 수수료 월 10회까지 면제(11회째부터 1.0% + 건당 $3)",
+        "재환전(환급) 환율 100% 우대 — 2026-12-31까지(기한 확인)",
+        "해외원화결제(DCC) 이용 불가 — 항상 현지 통화 결제",
+        "해외 가맹점 10% 환급할인(전월 20만원 이상, 월 최대 1만원)",
+        "연회비 없음 · 통화별 충전 한도 최대 200만원"
+      ],
+      "affiliate_link": null
+    },
+    {
+      "id": "kakaobank_travel_check",
+      "name": "카카오뱅크 트래블 체크",
+      "short_name": "카카오뱅크 트래블 체크",
+      "issuer": "카카오뱅크",
+      "structure": "fx_account_check",
+      "structure_label": "외화통장 + 체크카드(VISA)",
+      "brand": [
+        "VISA"
+      ],
+      "brand_note": "VISA Platinum, 연회비 없음, 발급수수료 2,000원(재발급 시에만)",
+      "annual_fee_krw": 0,
+      "launch_date": "2026-12-07",
+      "supported_currencies": 18,
+      "currencies": [
+        "USD",
+        "EUR",
+        "JPY",
+        "GBP",
+        "CAD",
+        "AUD",
+        "NZD",
+        "SGD",
+        "HKD",
+        "CNY",
+        "CHF",
+        "MYR",
+        "PHP",
+        "IDR",
+        "THB",
+        "VND",
+        "TWD",
+        "AED"
+      ],
+      "currencies_note": "카카오뱅크 외화통장 18개 제공통화. 18개 외 통화는 USD로 환산 출금. 카드 이용한도 1일 600만원·월 2,000만원.",
+      "fx_fee_buy": {
+        "fee_pct": 0.0,
+        "currency_count": 18,
+        "note": "카카오뱅크 외화통장 외화 사기 환율 우대 100%(수수료 0%). 18개 통화 외에는 USD 환산 출금."
+      },
+      "payment_fee_pct": 0.0,
+      "promo_period": "2026-12-07 ~ 2027-12-31",
+      "payment_fee_note": "프로모션 시즌 1 면제 — 국제브랜드 1.1% + 해외이용 0.25% 면제(전월 실적 조건 없음). 기본 수수료는 1.1% + 0.25% = 1.35%.",
+      "atm_fee": {
+        "free_tx_monthly": 5,
+        "over_fee_pct": 0.0,
+        "over_fee_fixed_usd": 3.0,
+        "rule": "excess_tx_only",
+        "inquiry_fee_usd": 0.5,
+        "note": "해외 ATM 인출 수수료 건당 $3(조회 건당 $0.5)이 월 5회까지 면제. 6회차부터 초과 건마다 $3 부과(조회 $0.5 별도, 계산에 미포함). ATM 인출 시 국제브랜드 수수료 1.1% 부과 여부는 공지 문구만으로 확인되지 않아 계산에 반영하지 않음(미확인)."
+      },
+      "fx_fee_sell": {
+        "preferential_pct": 70,
+        "approx_fee_pct": 0.3,
+        "note": "외화 팔기(원화 환전) 환율 우대 70% — 스프레드의 30% 부담. 은행권 평균 스프레드 1% 가정 시 약 0.3%(추정, 통화·시점별 실제 스프레드에 따라 달라짐)."
+      },
+      "dcc_protection": "auto_block",
+      "dcc_note": "해외 원화 결제 차단 상시 활성화 — 원화 거래 미지원",
+      "perks": {
+        "airport_lounge_free": 2,
+        "lounge_prev_month_domestic_krw": 300000,
+        "lounge_monthly_max": 1,
+        "transit_cashback_pct": 5,
+        "transit_cashback_monthly_cap_krw": 3000,
+        "note": "전월 국내이용금액 30만원 이상 시 공항라운지 총 2회 무료(월 최대 1회) + 국내외 교통 5% 캐시백(월 3,000원 한도). 모두 프로모션 시즌 1 혜택."
+      },
+      "highlights": [
+        "해외 결제 수수료 면제: 국제브랜드 1.1% + 해외이용 0.25%(실적 조건 없음, 프로모션 시즌 1)",
+        "해외 ATM 수수료 월 5회까지 면제(6회차부터 건당 $3)",
+        "18개 통화 외화통장 환율 우대 100%(외화 팔기 70%)",
+        "해외원화결제(DCC) 차단 상시 활성화",
+        "공항라운지 2회 무료 + 교통 5% 캐시백(전월 국내 30만원 이상)",
+        "2026-12-07 출시 · 프로모션 시즌 1은 2027-12-31까지"
+      ],
+      "affiliate_link": null
     }
   ],
   "local_atm_notes": [
@@ -239,16 +494,28 @@
       "detail": "해외 결제 2% 캐시백이 끝나고 해외 결제 수수료 면제(0%) 방식으로 바뀜. 해외 ATM은 월 5회 또는 $700까지 무료, 소진 시 1% + 건당 $3."
     },
     {
+      "date": "2026-06-15",
+      "card": "kakaobank_travel_check",
+      "title": "카카오뱅크 외화통장 출시 · 기존 달러박스 서비스는 2026-09-15 종료",
+      "detail": "카카오뱅크가 달러박스를 종료하고 다통화 외화통장을 출시. 외화 사기 환율 우대 100%, 외화 팔기 환율 우대 70%. 이후 2026-12-07 트래블 체크카드가 이 외화통장과 연결됨."
+    },
+    {
+      "date": "2026-12-07",
+      "card": "kakaobank_travel_check",
+      "title": "카카오뱅크 트래블 체크 출시 — 프로모션 시즌 1(2027-12-31까지)",
+      "detail": "VISA 브랜드 체크카드. 국제브랜드 1.1% + 해외이용 0.25% 면제, 해외 ATM 수수료 월 5회까지 면제(6회차부터 건당 $3). 18개 통화 외화통장 연결. 해외 수수료 면제는 2026-12-07~2027-12-31 프로모션."
+    },
+    {
       "date": "2026-12-16",
       "card": null,
       "title": "일본 이온은행(AEON Bank) ATM 건당 880엔 부과 시작",
       "detail": "일본 이온은행 ATM에서 인출할 때마다 880엔이 별도 부과됨. 카드사 수수료가 아니므로 모든 카드에 해당."
     },
     {
-      "date": "2026-12-24",
+      "date": "2026-12-30",
       "card": null,
-      "title": "본 데이터 기준일(as_of)",
-      "detail": "이 날짜 기준으로 확인한 공개 약관을 정리한 것임. 이후 약관이 바뀔 수 있음."
+      "title": "본 데이터 기준일(as_of) — 6종 카드로 확장",
+      "detail": "기존 4종(2026-12-24 확인)에 KB국민 트래블러스 체크·카카오뱅크 트래블 체크를 더해 6종으로 정리. KB·카카오뱅크는 2026-12-30 공식 안내 기준 확인."
     },
     {
       "date": "2026-12-31",
@@ -261,21 +528,39 @@
       "card": "shinhan_sol_travel_check",
       "title": "신한 SOL트래블 42개 통화 100% 우대 기한 만료 여부 확인 필요",
       "detail": "42개 통화 100% 우대는 이벤트로 운영됨. 사용 전 신한카드 앱에서 기한 확인."
+    },
+    {
+      "date": "2026-12-31",
+      "card": "kb_travelers_check",
+      "title": "KB 트래블러스 체크 재환전 100% 환율 우대 기한 만료 여부 확인 필요",
+      "detail": "KB국민카드 카드 이벤트 페이지에는 재환전(환급) 100% 환율 우대가 2026-12-31까지로 표기. 반면 KB국민카드 '환율우대 100% 통화 안내' 페이지에는 2027-12-31까지로 적혀 있어 출처가 엇갈림. 환급 전 KB Pay 앱에서 기한 확인."
+    },
+    {
+      "date": "2027-12-31",
+      "card": "kakaobank_travel_check",
+      "title": "카카오뱅크 트래블 체크 프로모션 시즌 1 종료 예정",
+      "detail": "면제 혜택은 프로모션 기간(2026-12-07~2027-12-31) 운영. 종료 후 기본 수수료 적용 여부 확인 필요."
     }
   ],
   "warnings": [
     "현지 ATM 운영사 자체 수수료(Surcharge)는 카드사가 면제하지 않으며 모든 카드에 별도 부과됩니다.",
     "해외원화결제(DCC)는 반드시 현지 통화로 결제하세요. 원화 결제 시 추가 수수료와 불리한 환율이 적용될 수 있습니다.",
     "환율은 실시간으로 변동하므로 계산 결과는 입력한 기준 환율(KRW/USD)에 따른 추정치입니다.",
-    "2026-12-31 만료 예정 이벤트(트래블로그 54종·신한 42종 무료 환전)는 사용 전 각 카드사 앱에서 기한을 확인하세요.",
-    "이 페이지는 참고용 정보이며 금융 상품 추천이나 투자 자문이 아닙니다."
+    "2026-12-31 만료 예정 이벤트(트래블로그 54종 이벤트 무료·신한 42종 무료 환전·KB 트래블러스 재환전 100% 우대)는 사용 전 각 카드사 앱에서 기한을 확인하세요.",
+    "이 페이지는 참고용 정보이며 금융 상품 추천이나 투자 자문이 아닙니다.",
+    "KB국민 트래블러스 체크의 재환전 100% 우대는 카드 이벤트 페이지 기준 2026-12-31까지로 안내돼 있습니다(KB국민카드 '환율우대 100% 통화 안내' 페이지에는 2027-12-31까지로 표기). 기한 내 환급하거나 KB Pay 앱에서 조건을 확인하세요.",
+    "KB국민 트래블러스 체크의 KB Pay 외화머니 충전 한도는 통화별 최대 200만원이며, 해외 ATM 인출 한도는 1회 100만원·1일 600만원·월 2,000만원 상당입니다.",
+    "카카오뱅크 트래블 체크의 해외 수수료 면제 혜택은 프로모션 시즌 1(2026-12-07~2027-12-31) 기준이며, 종료 후에는 기본 수수료(국제브랜드 1.1% + 해외이용 0.25% 등)가 적용될 수 있습니다.",
+    "카카오뱅크 외화통장은 외화를 살 때 환율 우대 100%이지만 팔 때는 70%만 우대합니다. 재환전 비용은 통화별 스프레드에 따라 달라집니다(계산기는 0.3% 추정)."
   ],
-  "disclaimer": "본 페이지의 수수료는 2026-12-24 기준 공개 약관을 바탕으로 한 예상 추정치입니다. 실제 결제·환전·환급 전 각 카드사 앱에서 최신 약관과 이벤트 기한을 반드시 확인하세요. 투자·금융 자문이 아닙니다.",
+  "disclaimer": "본 페이지의 수수료는 2026-12-30 기준 공개 약관을 바탕으로 한 예상 추정치입니다. 실제 결제·환전·환급 전 각 카드사 앱에서 최신 약관과 이벤트 기한을 반드시 확인하세요. 투자·금융 자문이 아닙니다.",
   "affiliate_links": {
     "travelog_check": null,
     "travelwallet": null,
     "tossbank_fx_check": null,
-    "shinhan_sol_travel_check": null
+    "shinhan_sol_travel_check": null,
+    "kb_travelers_check": null,
+    "kakaobank_travel_check": null
   },
   "affiliate_note": "제휴 링크는 아직 비어 있습니다(null). 각 카드의 affiliate_link(또는 affiliate_links)에 URL을 넣으면 index.md의 <!-- affiliate link --> 위치와 index.html 카드 영역에 연결됩니다."
 }
