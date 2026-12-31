@@ -554,6 +554,25 @@
     "카카오뱅크 외화통장은 외화를 살 때 환율 우대 100%이지만 팔 때는 70%만 우대합니다. 재환전 비용은 통화별 스프레드에 따라 달라집니다(계산기는 0.3% 추정)."
   ],
   "disclaimer": "본 페이지의 수수료는 2026-12-30 기준 공개 약관을 바탕으로 한 예상 추정치입니다. 실제 결제·환전·환급 전 각 카드사 앱에서 최신 약관과 이벤트 기한을 반드시 확인하세요. 투자·금융 자문이 아닙니다.",
+  "travel_partners": {
+    "disclosure": "이 안내의 일부 링크(유심사·마이리얼트립)를 통해 구매·예약 시 운영자가 소정의 수수료를 지급받습니다. 구매 가격은 동일합니다. 카드·은행 상품에는 제휴 링크가 없습니다.",
+    "items": [
+      {
+        "id": "usimsa",
+        "name": "유심사 어필리에이트",
+        "category": "eSIM·유심",
+        "url": "https://usimsa.com/affiliate/5353",
+        "status": "active"
+      },
+      {
+        "id": "myrealtrip",
+        "name": "마이리얼트립 마케팅 파트너",
+        "category": "투어·티켓·공항픽업·호텔",
+        "url": "https://myrealt.rip/1MgE31e",
+        "status": "active"
+      }
+    ]
+  },
   "affiliate_links": {
     "travelog_check": null,
     "travelwallet": null,
@@ -562,5 +581,5 @@
     "kb_travelers_check": null,
     "kakaobank_travel_check": null
   },
-  "affiliate_note": "제휴 링크는 아직 비어 있습니다(null). 각 카드의 affiliate_link(또는 affiliate_links)에 URL을 넣으면 index.md의 <!-- affiliate link --> 위치와 index.html 카드 영역에 연결됩니다."
+  "affiliate_note": "카드·은행 상품(6종)은 금융상품 광고·모집 이슈로 제휴 링크를 사용하지 않습니다(null 유지). 제휴 수익은 비금융 여행 준비 상품(travel_partners)으로만 받습니다."
 }

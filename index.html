@@ -220,6 +220,13 @@ footer strong{color:var(--text)}
 .disclaimer{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.8rem}
 .footer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .noscript{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.82rem;margin:10px 0}
+.affiliate-notice{background:var(--warn-soft);color:var(--warn);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.8rem;margin:10px 0 0;line-height:1.5}
+.prep-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.prep-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface-2)}
+.prep-item strong{display:block;font-size:.95rem}
+.prep-item small{display:block;color:var(--muted);font-size:.78rem}
+.prep-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:700;font-size:.86rem;white-space:nowrap}
+.prep-btn:hover,.prep-btn:focus-visible{opacity:.88}
 @media print{.topbar .btn,.calc-actions,.badges{display:none}}
 </style>
 </head>
@@ -237,6 +244,7 @@ footer strong{color:var(--text)}
     <span class="pill">최종 업데이트 2026-12-30</span>
     <span class="pill">추정치 · 이용 전 앱에서 확인</span>
   </div>
+  <p class="affiliate-notice" role="note"><strong>수수료 고지:</strong> 이 페이지에는 여행 준비(통신·투어·픽업) <strong>제휴 링크</strong>가 포함되어 있으며, 링크를 통해 예약·구매가 되면 운영자에게 일정액의 수수료가 지급됩니다. 카드·은행 상품 링크는 제휴 링크가 아니며, 수수료는 비교표·계산기 순위에 영향을 주지 않습니다.</p>
   <nav class="badges" aria-label="데이터 문서 링크">
     <a class="badge" href="./index.md">📄 AI/Markdown 원본 <small>index.md</small></a>
     <a class="badge" href="./cards.json">🧩 구조화 데이터 <small>cards.json</small></a>
@@ -329,6 +337,25 @@ footer strong{color:var(--text)}
     <div id="calc-summary" class="calc-summary" aria-live="polite"></div>
     <ol id="calc-results" class="results" aria-label="카드별 예상 수수료 순위"></ol>
     <div id="calc-notes" class="notes"></div>
+  </section>
+
+  <section id="travel-prep" class="panel" aria-labelledby="prep-title">
+    <div class="panel-head">
+      <h2 id="prep-title">🧳 여행 준비 — eSIM·유심 · 투어·티켓·공항픽업</h2>
+      <p class="sub">카드 비교와는 별개로, 출발 전에 챙기는 여행 준비 상품입니다. 카드·은행 상품과는 무관하며 비교표·계산기 순위에도 영향을 주지 않습니다.</p>
+    </div>
+    <p class="affiliate-notice" role="note"><strong>대가성 고지:</strong> 이 안내의 일부 링크(유심사·마이리얼트립)를 통해 구매·예약 시 운영자가 소정의 수수료를 지급받습니다. 구매 가격은 동일합니다.</p>
+    <ul class="prep-list">
+      <li class="prep-item">
+        <div><strong>eSIM · 유심</strong><small>유심사 — 해외여행 eSIM·유심</small></div>
+        <a class="prep-btn" href="https://usimsa.com/affiliate/5353" target="_blank" rel="sponsored noopener noreferrer">유심사에서 eSIM 보기 →</a>
+      </li>
+      <li class="prep-item">
+        <div><strong>투어 · 티켓 · 공항픽업 · 호텔</strong><small>마이리얼트립 — 투어·입장권·공항픽업·호텔 예약</small></div>
+        <a class="prep-btn" href="https://myrealt.rip/1MgE31e" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립에서 보기 →</a>
+      </li>
+    </ul>
+    <p class="note">위 두 링크는 제휴(어필리에이트) 링크입니다. 카드사·은행 상품에는 제휴 링크가 없습니다.</p>
   </section>
 
   <section id="compare" aria-labelledby="compare-title">
@@ -569,13 +596,13 @@ footer strong{color:var(--text)}
     </details>
   </section>
 
-  <!-- affiliate link: index (제휴 링크 자리는 cards.json의 affiliate_link와 index.md에 있습니다) -->
+  <!-- 카드 발급 제휴 링크 없음: 금융상품 광고·모집 이슈로 cards.json의 affiliate_link는 null 유지. 비금융 여행 제휴는 #travel-prep 섹션 -->
 
 </main>
 
 <footer class="wrap">
   <div class="disclaimer">
-    <strong>면책 고지:</strong> 본 페이지의 수수료는 2026-12-30 기준 공개 약관을 바탕으로 한 예상 추정치입니다. 실제 결제·환전·환급 전 각 카드사 앱에서 최신 약관과 이벤트 기한을 반드시 확인하세요. 투자·금융 자문이 아닙니다.
+    <strong>면책 고지:</strong> 본 페이지의 수수료는 2026-12-30 기준 공개 약관을 바탕으로 한 예상 추정치입니다. 실제 결제·환전·환급 전 각 카드사 앱에서 최신 약관과 이벤트 기한을 반드시 확인하세요. 투자·금융 자문이 아닙니다. 이 페이지에는 비금융 여행 제휴 링크가 포함되어 있으며, 해당 링크를 통한 구매·예약 시 운영자에게 일정액의 수수료가 지급됩니다. 카드·은행 상품에는 제휴 링크가 없습니다.
   </div>
   <div>기준일(as_of) 2026-12-30 · 최종 업데이트 2026-12-30 · 정적 페이지(GitHub Pages 배포 가능, 외부 CDN 없음)</div>
   <div class="footer-links">
@@ -1143,6 +1170,25 @@ footer strong{color:var(--text)}
     "카카오뱅크 외화통장은 외화를 살 때 환율 우대 100%이지만 팔 때는 70%만 우대합니다. 재환전 비용은 통화별 스프레드에 따라 달라집니다(계산기는 0.3% 추정)."
   ],
   "disclaimer": "본 페이지의 수수료는 2026-12-30 기준 공개 약관을 바탕으로 한 예상 추정치입니다. 실제 결제·환전·환급 전 각 카드사 앱에서 최신 약관과 이벤트 기한을 반드시 확인하세요. 투자·금융 자문이 아닙니다.",
+  "travel_partners": {
+    "disclosure": "이 안내의 일부 링크(유심사·마이리얼트립)를 통해 구매·예약 시 운영자가 소정의 수수료를 지급받습니다. 구매 가격은 동일합니다. 카드·은행 상품에는 제휴 링크가 없습니다.",
+    "items": [
+      {
+        "id": "usimsa",
+        "name": "유심사 어필리에이트",
+        "category": "eSIM·유심",
+        "url": "https://usimsa.com/affiliate/5353",
+        "status": "active"
+      },
+      {
+        "id": "myrealtrip",
+        "name": "마이리얼트립 마케팅 파트너",
+        "category": "투어·티켓·공항픽업·호텔",
+        "url": "https://myrealt.rip/1MgE31e",
+        "status": "active"
+      }
+    ]
+  },
   "affiliate_links": {
     "travelog_check": null,
     "travelwallet": null,
@@ -1151,7 +1197,7 @@ footer strong{color:var(--text)}
     "kb_travelers_check": null,
     "kakaobank_travel_check": null
   },
-  "affiliate_note": "제휴 링크는 아직 비어 있습니다(null). 각 카드의 affiliate_link(또는 affiliate_links)에 URL을 넣으면 index.md의 <!-- affiliate link --> 위치와 index.html 카드 영역에 연결됩니다."
+  "affiliate_note": "카드·은행 상품(6종)은 금융상품 광고·모집 이슈로 제휴 링크를 사용하지 않습니다(null 유지). 제휴 수익은 비금융 여행 준비 상품(travel_partners)으로만 받습니다."
 }
 </script>
 

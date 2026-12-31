@@ -7,7 +7,7 @@
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 메인 페이지. 모바일 우선, 라이트/다크 모드, **여행 카드 실부담 계산기** 내장 (계산기용 `cards.json` 내장 사본 + `fetch('./cards.json')` 로드, `file://`에서도 동작) |
-| `index.md` | AI 에이전트·검색엔진용 마크다운 원본 (비교표, FAQ, 계산 공식, 제휴 링크 자리) |
+| `index.md` | AI 에이전트·검색엔진용 마크다운 원본 (비교표, FAQ, 계산 공식, 여행 준비 제휴 링크) |
 | `cards.json` | 구조화 데이터. `as_of`, 카드별 약관 필드, 카드별 지원 통화 목록, 현지 ATM 메모, 변경 이력, 면책 문구 |
 | `llms.txt` | AI 크롤러용 문서 인덱스 |
 | `README.md` | 이 문서 |
@@ -78,11 +78,16 @@ python3 -m http.server 8000
 - [ ] `llms.txt`의 기준일·핵심 사실 한 줄 갱신
 - [ ] 커밋 & 푸시 → 1~2분 후 GitHub Pages 반영 확인
 
-## 제휴 링크 넣는 곳
+## 제휴 링크 넣는 곳 (비금융 여행 준비만)
 
-- `cards.json`: 각 카드의 `affiliate_link`(그리고 상단 `affiliate_links`)에 URL 입력 (현재 모두 `null`)
-- `index.md`: 카드별 `<!-- affiliate link -->` 표시 옆의 `[제휴 링크 준비 중](#)` 링크 교체
-- `index.html`: 카드 상세 영역의 `<!-- affiliate link: 카드id -->` 주석 자리에 `<a>` 링크 추가
+- `cards.json`의 카드별 `affiliate_link`와 `affiliate_links`는 **6종 모두 `null` 유지**입니다(사용 안 함). 카드·은행·보험 상품은 여신전문금융업법·금융소비자보호법상 개인이 제휴 링크(수수료)를 붙일 수 없습니다.
+- 비금융 여행 제휴(유심사 eSIM·마이리얼트립 투어/티켓/픽업)만 `cards.json`의 `travel_partners`에 URL·상태를 기록하고, `index.html`의 `#travel-prep` 섹션과 `index.md`의 "여행 준비 (비금융 제휴)" 절에 같은 링크를 둡니다.
+  - 유심사: `https://usimsa.com/affiliate/5353` (eSIM·유심)
+  - 마이리얼트립: `https://myrealt.rip/1MgE31e` (투어·티켓·공항픽업·호텔)
+- 제휴 링크는 `target="_blank" rel="sponsored noopener noreferrer"`로 넣고, 링크 바로 위에 대가성 고지 문구("이 안내의 일부 링크(유심사·마이리얼트립)를 통해 구매·예약 시 운영자가 소정의 수수료를 지급받습니다. 구매 가격은 동일합니다.")를 둡니다.
+- 페이지 첫 부분의 "수수료 고지"(`.affiliate-notice`)와 푸터 문구를 빼지 마세요.
+- 제휴 링크가 있는 동안에는 광고·대가가 없다는 식의 표현을 쓰지 않습니다(수수료 고지로 대체).
+- 제휴 링크를 추가·변경하면 `cards.json`의 내장 사본(`<script id="cards-data">`)도 위 동기화 스니펫으로 함께 갱신합니다.
 
 ## 주의
 
